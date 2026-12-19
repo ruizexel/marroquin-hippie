@@ -31,12 +31,18 @@ HEADERS = {
 
 
 def _parse_price(text: str) -> float:
-    nums = re.findall(r"[\d]+\.?\d*", text.replace(",", ""))
+    # Eliminar símbolo de moneda (USD, COP, EUR, $, etc.) y puntos de miles
+    clean = re.sub(r"[A-Z]{2,3}\s*", "", text)   # quitar código de moneda
+    clean = re.sub(r"[^\d.,]", "", clean)          # dejar solo dígitos, puntos y comas
+    # Si hay coma como separador decimal (41,447.99 → 41447.99)
+    clean = clean.replace(",", "")
+    nums = re.findall(r"\d+\.?\d*", clean)
     return float(nums[0]) if nums else 0.0
 
 
 async def scrape(category: str = "electronics", max_pages: int = 2) -> AsyncIterator[RawProduct]:
     base_url = CATEGORY_URLS.get(category, CATEGORY_URLS["electronics"])
+    seen: set[str] = set()  # deduplicar ASINs dentro del run
 
     async with httpx.AsyncClient(headers=HEADERS, follow_redirects=True, timeout=20) as client:
         for page_num in range(1, max_pages + 1):
@@ -51,8 +57,18 @@ async def scrape(category: str = "electronics", max_pages: int = 2) -> AsyncIter
 
             for card in cards:
                 try:
-                    title_el = card.select_one("div._cDEzb_p13n-sc-css-line-clamp-1_1Fn1y, span.a-size-small")
-                    price_el = card.select_one("span.p13n-sc-price, span._cDEzb_p13n-sc-price_3mJ9Z")
+                    # Título: clase de line-clamp con 1 o 3 líneas
+                    title_el = (
+                        card.select_one("div._cDEzb_p13n-sc-css-line-clamp-3_g3dy1")
+                        or card.select_one("div._cDEzb_p13n-sc-css-line-clamp-1_1Fn1y")
+                        or card.select_one("[class*='line-clamp']")
+                    )
+                    # Precio: span con color-price
+                    price_el = (
+                        card.select_one("span.a-size-base.a-color-price")
+                        or card.select_one("span._cDEzb_p13n-sc-price_3mJ9Z")
+                        or card.select_one("span.p13n-sc-price")
+                    )
                     img_el   = card.select_one("img")
                     link_el  = card.select_one("a.a-link-normal")
 
@@ -64,9 +80,14 @@ async def scrape(category: str = "electronics", max_pages: int = 2) -> AsyncIter
                     if not asin_match:
                         continue
 
+                    asin = asin_match.group(1)
+                    if asin in seen:
+                        continue
+                    seen.add(asin)
+
                     yield RawProduct(
                         source="amazon",
-                        external_id=asin_match.group(1),
+                        external_id=asin,
                         title=title_el.get_text(strip=True),
                         image_url=img_el["src"] if img_el else None,
                         category=category,

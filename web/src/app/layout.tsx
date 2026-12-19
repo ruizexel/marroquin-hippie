@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="site-nav">
               <a href="/"         className="nav-link">Inicio</a>
               <a href="/products" className="nav-link">Tienda</a>
+              <a href="/rankings" className="nav-link">Ranking</a>
             </nav>
           </div>
         </header>

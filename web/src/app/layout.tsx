@@ -2,28 +2,68 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DropShop",
-  description: "Encuentra los mejores productos al mejor precio",
+  title: "Art Hoe Shop",
+  description: "Los mejores productos al mejor precio",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-gray-50 text-gray-900 min-h-screen">
-        <header className="bg-white border-b shadow-sm sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="/" className="text-xl font-bold text-indigo-600">DropShop</a>
-            <nav className="flex gap-6 text-sm font-medium text-gray-600">
-              <a href="/" className="hover:text-indigo-600 transition-colors">Inicio</a>
-              <a href="/products" className="hover:text-indigo-600 transition-colors">Productos</a>
-              <a href="/cart" className="hover:text-indigo-600 transition-colors">Carrito</a>
+      <body style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}>
+
+        <header style={{
+          backgroundColor: "var(--surface)",
+          borderBottom: "2px solid var(--border)",
+          position: "sticky",
+          top: 0,
+          zIndex: 50,
+          boxShadow: "0 2px 8px rgba(58,43,30,0.08)"
+        }}>
+          <div style={{
+            maxWidth: 1200,
+            margin: "0 auto",
+            padding: "0 1.5rem",
+            height: 64,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between"
+          }}>
+            <a href="/" style={{
+              fontFamily: "'Playfair Display', serif",
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: "var(--primary)",
+              textDecoration: "none",
+            }}>
+              🌻 Art Hoe Shop
+            </a>
+
+            <nav style={{ display: "flex", gap: 24 }}>
+              <a href="/"         className="nav-link">Inicio</a>
+              <a href="/products" className="nav-link">Productos</a>
             </nav>
           </div>
         </header>
-        <main className="max-w-7xl mx-auto px-4 py-8">{children}</main>
-        <footer className="mt-16 border-t py-8 text-center text-sm text-gray-400">
-          © 2024 DropShop — Todos los derechos reservados
+
+        <main style={{ maxWidth: 1200, margin: "0 auto", padding: "2rem 1rem" }}>
+          {children}
+        </main>
+
+        <footer style={{
+          marginTop: 64,
+          borderTop: "2px solid var(--border)",
+          backgroundColor: "var(--surface-strong)",
+          padding: "2rem 1rem",
+          textAlign: "center",
+          fontFamily: "'Nunito Sans', sans-serif",
+          fontSize: "0.75rem",
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          color: "var(--text-muted)"
+        }}>
+          🌻 Art Hoe Shop — Hecho con ❤️ y pintura
         </footer>
+
       </body>
     </html>
   );

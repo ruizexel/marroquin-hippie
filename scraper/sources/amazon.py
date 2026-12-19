@@ -18,7 +18,7 @@ CATEGORY_URLS = {
     "sports":      "https://www.amazon.com/best-sellers-sports/zgbs/sporting-goods",
     "tools":       "https://www.amazon.com/best-sellers-tools-home-improvement/zgbs/hi",
     "toys":        "https://www.amazon.com/best-sellers-toys/zgbs/toys-and-games",
-    "fashion":     "https://www.amazon.com/best-sellers-clothing/zgbs/apparel",
+    "fashion":     "https://www.amazon.com/best-sellers-clothing/zgbs/fashion",
 }
 
 HEADERS = {
